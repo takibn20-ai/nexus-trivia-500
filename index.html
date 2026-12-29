@@ -4,6 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>NEXUS TRIVIA 500 — Ultimate Quiz Challenge</title>
+  <!-- Google AdSense Auto Ads integration placeholder.
+       After the site is approved, replace ca-pub-XXXXXXXXXXXXXXXX with the publisher ID
+       supplied in the adult account owner's AdSense dashboard, then uncomment this script.
+       Do not use a placeholder ID or enable ads before approval.
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+  -->
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -250,7 +256,7 @@
       </div>
       <div class="flex items-center gap-2">
         <div class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-extrabold"><i data-lucide="flame" class="w-3.5 h-3.5 text-amber-400 fill-amber-400"></i><span id="header-streak">0</span></div>
-        <div id="header-hearts-badge" onclick="checkAndShowAdModal()" class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs font-extrabold cursor-pointer" title="القلوب">
+        <div id="header-hearts-badge" class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs font-extrabold" title="القلوب">
           <i data-lucide="heart" class="w-3.5 h-3.5 text-rose-400 fill-rose-400"></i>
           <span id="header-hearts">5</span>
         </div>
@@ -300,9 +306,9 @@
     } catch (e) { console.error('Firebase init failed:', e); }
 
     const I18N = {
-      ar: { dir:'rtl', langLabel:'AR', navHome:'الرئيسية', navChapters:'الشابترات', navRank:'الترتيب', navSaved:'المفضلة', navProfile:'حسابي', startChallenge:'ابدأ التحدي الآن', level:'المستوى', points:'نقطة', streak:'سلسلة الانتصارات', completed:'الأسئلة المكتملة', chaptersTitle:'جميع الشابترات (10)', chaptersSub:'50 سؤال حقيقي ومختلف لكل شابتر (المجموع 500)', viewAll:'عرض الكل', questionsCount:'سؤال', didYouKnow:'معلومة إضافية', nextQuestion:'السؤال التالي', finishChapter:'عرض النتائج', correctTitle:'إجابة رائعة! +', wrongTitle:'إجابة خاطئة! الصحيحة موضحة بالأخضر', timeUp:'انتهى الوقت!', resultsTitle:'نتيجة التحدي', correctAns:'صحيحة', wrongAns:'خاطئة', accuracy:'نسبة النجاح', earnedPts:'النقاط المكتسبة', retryChapter:'إعادة المحاولة', continueChallenge:'متابعة التحدي', ratingLegend:'أسطورة المعرفة 👑', ratingExpert:'خبير متميز 🔥', ratingRising:'نجم صاعد ⭐', ratingPractice:'استمر في التدريب 💪', favoritesTitle:'الأسئلة المفضلة', favoritesEmpty:'لم تقم بحفظ أي أسئلة بعد.', leaderboardTitle:'لوحة ترتيب اللاعبين', leaderboardSub:'أفضل اللاعبين عالمياً', guestUser:'لاعب ضيف', login:'تسجيل الدخول', signup:'إنشاء حساب', logout:'تسجيل الخروج', displayName:'اسم اللاعب', email:'البريد الإلكتروني', password:'كلمة المرور', switchToSignup:'ليس لديك حساب؟ أنشئ حساباً', switchToLogin:'لديك حساب؟ سجل دخولك', savedToast:'تم حفظ السؤال', removedToast:'تمت إزالة السؤال', authSuccess:'تم تسجيل الدخول بنجاح!', signedOut:'تم تسجيل الخروج', noAccountHint:'سجل لحفظ تقدمك عالمياً!', totalAnswered:'إجمالي الإجابات', bestStreak:'أفضل سلسلة', correctLabel:'الإجابة الصحيحة:', dontCheat:'لا تغش! اختبر ذكاءك الحقيقي', prizeNotice:'🏆 جوائز مالية تصل إلى 10$ إذا حققت اللعبة نجاحاً!', musicOn:'الموسيقى: شغالة', musicOff:'الموسيقى: متوقفة', adLimitReached:'وصلت للحد الأقصى (5 إعلانات). انتظر قليلاً ثم أعد المحاولة.', adsRemaining:'الإعلانات المتاحة:', watchAdBtn:'مشاهدة إعلان (+1 قلب)', adModalTitle:'إعادة شحن القلوب!', adModalSub:'يمكنك مشاهدة حتى 5 إعلانات كحد أقصى للحصول على قلوب إضافية.' },
-      en: { dir:'ltr', langLabel:'EN', navHome:'Home', navChapters:'Chapters', navRank:'Rank', navSaved:'Saved', navProfile:'Profile', startChallenge:'Start Challenge', level:'Level', points:'XP', streak:'Win Streak', completed:'Completed', chaptersTitle:'All Chapters (10)', chaptersSub:'50 unique real questions per chapter (500 total)', viewAll:'View All', questionsCount:'Questions', didYouKnow:'Did You Know?', nextQuestion:'Next Question', finishChapter:'View Results', correctTitle:'Awesome! +', wrongTitle:'Wrong! Correct highlighted', timeUp:"Time's Up!", resultsTitle:'Results', correctAns:'Correct', wrongAns:'Wrong', accuracy:'Accuracy', earnedPts:'Earned', retryChapter:'Retry', continueChallenge:'Continue', ratingLegend:'Legend 👑', ratingExpert:'Expert 🔥', ratingRising:'Rising Star ⭐', ratingPractice:'Keep Practicing 💪', favoritesTitle:'Saved Questions', favoritesEmpty:'No saved questions yet.', leaderboardTitle:'Global Leaderboard', leaderboardSub:'Top players worldwide', guestUser:'Guest Player', login:'Login', signup:'Sign Up', logout:'Logout', displayName:'Name', email:'Email', password:'Password', switchToSignup:'Need an account? Sign Up', switchToLogin:'Have an account? Login', savedToast:'Saved', removedToast:'Removed', authSuccess:'Signed in!', signedOut:'Signed out', noAccountHint:'Sign in to sync progress!', totalAnswered:'Answered', bestStreak:'Best Streak', correctLabel:'Correct:', dontCheat:'Do Not Cheat! Test Your Real Mind', prizeNotice:'🏆 Cash prizes up to $10 if the game succeeds!', musicOn:'Music: On', musicOff:'Music: Off', adLimitReached:'Daily limit reached (5 ads). Please try again later.', adsRemaining:'Ads remaining:', watchAdBtn:'Watch Ad (+1 Heart)', adModalTitle:'Refill Hearts!', adModalSub:'You can watch up to 5 ads maximum to earn extra hearts.' },
-      fr: { dir:'ltr', langLabel:'FR', navHome:'Accueil', navChapters:'Chapitres', navRank:'Classement', navSaved:'Favoris', navProfile:'Profil', startChallenge:'Lancer le Défi', level:'Niveau', points:'PTS', streak:'Série', completed:'Complétées', chaptersTitle:'Tous les Chapitres (10)', chaptersSub:'50 vraies questions par chapitre (500 au total)', viewAll:'Voir Tout', questionsCount:'Questions', didYouKnow:'Le Saviez-Vous ?', nextQuestion:'Suivante', finishChapter:'Résultats', correctTitle:'Bravo ! +', wrongTitle:'Faux ! Bonne réponse en vert', timeUp:'Temps Écoulé !', resultsTitle:'Résultats', correctAns:'Correctes', wrongAns:'Fausses', accuracy:'Réussite', earnedPts:'Gagnés', retryChapter:'Réessayer', continueChallenge:'Continuer', ratingLegend:'Légende 👑', ratingExpert:'Expert 🔥', ratingRising:'Étoile ⭐', ratingPractice:'Continuez 💪', favoritesTitle:'Favoris', favoritesEmpty:'Aucun favori.', leaderboardTitle:'Classement', leaderboardSub:'Meilleurs joueurs', guestUser:'Invité', login:'Connexion', signup:'Inscription', logout:'Déconnexion', displayName:'Pseudo', email:'Email', password:'Mot de passe', switchToSignup:'Créer un compte', switchToLogin:'Se connecter', savedToast:'Enregistré', removedToast:'Retiré', authSuccess:'Connecté !', signedOut:'Déconnecté', noAccountHint:'Connectez-vous pour sauvegarder !', totalAnswered:'Réponses', bestStreak:'Meilleure Série', correctLabel:'Réponse :' , dontCheat:'Ne Trichez Pas ! Testez Votre Vrai Esprit', prizeNotice:'🏆 Prix en argent jusqu’à 10$ si le jeu réussit !', musicOn:'Musique : Activée', musicOff:'Musique : Coupée', adLimitReached:'Limite atteinte (5 publicités). Réessayez plus tard.', adsRemaining:'Pubs restantes :', watchAdBtn:'Voir une Pub (+1 Cœur)', adModalTitle:'Recharger les Cœurs !', adModalSub:'Vous pouvez regarder jusqu’à 5 publicités max pour gagner des cœurs.' }
+      ar: { dir:'rtl', langLabel:'AR', navHome:'الرئيسية', navChapters:'الشابترات', navRank:'الترتيب', navSaved:'المفضلة', navProfile:'حسابي', startChallenge:'ابدأ التحدي الآن', level:'المستوى', points:'نقطة', streak:'سلسلة الانتصارات', completed:'الأسئلة المكتملة', chaptersTitle:'جميع الشابترات (10)', chaptersSub:'50 سؤال حقيقي ومختلف لكل شابتر (المجموع 500)', viewAll:'عرض الكل', questionsCount:'سؤال', didYouKnow:'معلومة إضافية', nextQuestion:'السؤال التالي', finishChapter:'عرض النتائج', correctTitle:'إجابة رائعة! +', wrongTitle:'إجابة خاطئة! الصحيحة موضحة بالأخضر', timeUp:'انتهى الوقت!', resultsTitle:'نتيجة التحدي', correctAns:'صحيحة', wrongAns:'خاطئة', accuracy:'نسبة النجاح', earnedPts:'النقاط المكتسبة', retryChapter:'إعادة المحاولة', continueChallenge:'متابعة التحدي', ratingLegend:'أسطورة المعرفة 👑', ratingExpert:'خبير متميز 🔥', ratingRising:'نجم صاعد ⭐', ratingPractice:'استمر في التدريب 💪', favoritesTitle:'الأسئلة المفضلة', favoritesEmpty:'لم تقم بحفظ أي أسئلة بعد.', leaderboardTitle:'لوحة ترتيب اللاعبين', leaderboardSub:'أفضل اللاعبين عالمياً', guestUser:'لاعب ضيف', login:'تسجيل الدخول', signup:'إنشاء حساب', logout:'تسجيل الخروج', displayName:'اسم اللاعب', email:'البريد الإلكتروني', password:'كلمة المرور', switchToSignup:'ليس لديك حساب؟ أنشئ حساباً', switchToLogin:'لديك حساب؟ سجل دخولك', savedToast:'تم حفظ السؤال', removedToast:'تمت إزالة السؤال', authSuccess:'تم تسجيل الدخول بنجاح!', signedOut:'تم تسجيل الخروج', noAccountHint:'سجل لحفظ تقدمك عالمياً!', totalAnswered:'إجمالي الإجابات', bestStreak:'أفضل سلسلة', correctLabel:'الإجابة الصحيحة:', dontCheat:'لا تغش! اختبر ذكاءك الحقيقي', prizeNotice:'🏆 جوائز مالية تصل إلى 10$ إذا حققت اللعبة نجاحاً!', musicOn:'الموسيقى: شغالة', musicOff:'الموسيقى: متوقفة' },
+      en: { dir:'ltr', langLabel:'EN', navHome:'Home', navChapters:'Chapters', navRank:'Rank', navSaved:'Saved', navProfile:'Profile', startChallenge:'Start Challenge', level:'Level', points:'XP', streak:'Win Streak', completed:'Completed', chaptersTitle:'All Chapters (10)', chaptersSub:'50 unique real questions per chapter (500 total)', viewAll:'View All', questionsCount:'Questions', didYouKnow:'Did You Know?', nextQuestion:'Next Question', finishChapter:'View Results', correctTitle:'Awesome! +', wrongTitle:'Wrong! Correct highlighted', timeUp:"Time's Up!", resultsTitle:'Results', correctAns:'Correct', wrongAns:'Wrong', accuracy:'Accuracy', earnedPts:'Earned', retryChapter:'Retry', continueChallenge:'Continue', ratingLegend:'Legend 👑', ratingExpert:'Expert 🔥', ratingRising:'Rising Star ⭐', ratingPractice:'Keep Practicing 💪', favoritesTitle:'Saved Questions', favoritesEmpty:'No saved questions yet.', leaderboardTitle:'Global Leaderboard', leaderboardSub:'Top players worldwide', guestUser:'Guest Player', login:'Login', signup:'Sign Up', logout:'Logout', displayName:'Name', email:'Email', password:'Password', switchToSignup:'Need an account? Sign Up', switchToLogin:'Have an account? Login', savedToast:'Saved', removedToast:'Removed', authSuccess:'Signed in!', signedOut:'Signed out', noAccountHint:'Sign in to sync progress!', totalAnswered:'Answered', bestStreak:'Best Streak', correctLabel:'Correct:', dontCheat:'Do Not Cheat! Test Your Real Mind', prizeNotice:'🏆 Cash prizes up to $10 if the game succeeds!', musicOn:'Music: On', musicOff:'Music: Off' },
+      fr: { dir:'ltr', langLabel:'FR', navHome:'Accueil', navChapters:'Chapitres', navRank:'Classement', navSaved:'Favoris', navProfile:'Profil', startChallenge:'Lancer le Défi', level:'Niveau', points:'PTS', streak:'Série', completed:'Complétées', chaptersTitle:'Tous les Chapitres (10)', chaptersSub:'50 vraies questions par chapitre (500 au total)', viewAll:'Voir Tout', questionsCount:'Questions', didYouKnow:'Le Saviez-Vous ?', nextQuestion:'Suivante', finishChapter:'Résultats', correctTitle:'Bravo ! +', wrongTitle:'Faux ! Bonne réponse en vert', timeUp:'Temps Écoulé !', resultsTitle:'Résultats', correctAns:'Correctes', wrongAns:'Fausses', accuracy:'Réussite', earnedPts:'Gagnés', retryChapter:'Réessayer', continueChallenge:'Continuer', ratingLegend:'Légende 👑', ratingExpert:'Expert 🔥', ratingRising:'Étoile ⭐', ratingPractice:'Continuez 💪', favoritesTitle:'Favoris', favoritesEmpty:'Aucun favori.', leaderboardTitle:'Classement', leaderboardSub:'Meilleurs joueurs', guestUser:'Invité', login:'Connexion', signup:'Inscription', logout:'Déconnexion', displayName:'Pseudo', email:'Email', password:'Mot de passe', switchToSignup:'Créer un compte', switchToLogin:'Se connecter', savedToast:'Enregistré', removedToast:'Retiré', authSuccess:'Connecté !', signedOut:'Déconnecté', noAccountHint:'Connectez-vous pour sauvegarder !', totalAnswered:'Réponses', bestStreak:'Meilleure Série', correctLabel:'Réponse :' , dontCheat:'Ne Trichez Pas ! Testez Votre Vrai Esprit', prizeNotice:'🏆 Prix en argent jusqu’à 10$ si le jeu réussit !', musicOn:'Musique : Activée', musicOff:'Musique : Coupée' }
     };
 
     const CHAPTERS = [
@@ -323,7 +329,7 @@
 
     let state = {
       lang:'ar', view:'home', user:null, authMode:'login',
-      stats:{ points:0, totalAnswered:0, totalCorrect:0, currentStreak:0, bestStreak:0, chapterProgress:{}, favorites:[], hearts:5, lastAdRewardTime:0, adsUsedInCycle:0, adCycleResetAt:0 },
+      stats:{ points:0, totalAnswered:0, totalCorrect:0, currentStreak:0, bestStreak:0, chapterProgress:{}, favorites:[], hearts:5, heartsResetAt:0 },
       quiz:{ chapterId:null, questions:[], index:0, correct:0, wrong:0, earnedPts:0, answered:false, timerEnabled:true, timeLeft:15, timerId:null, used5050:false, usedSkip:false },
       leaderboard:[ {uid:'b1', name:'Amine_DZ', points:1450, level:5}, {uid:'b2', name:'Sarah_Nova', points:1120, level:4} ]
     };
@@ -333,7 +339,7 @@
     const calcXpPct = p => Math.min(100, Math.round(((p%250)/250)*100));
 
     async function initFirebaseFlow() {
-      if (!fbReady) { render(); return; }
+      if (!fbReady) { initHeartsData(); render(); return; }
       onAuthStateChanged(auth, async (u) => {
         state.user = u;
         // Clear the previous account's in-memory data immediately on account changes.
@@ -341,7 +347,7 @@
         updateHeartsUI();
         if (u) {
           await loadStats(u.uid);
-          if (state.user && state.user.uid === u.uid) subBoard();
+          if (state.user && state.user.uid === u.uid) { initHeartsData(); subBoard(); }
         }
         render();
       });
@@ -360,9 +366,7 @@
         chapterProgress: {},
         favorites: [],
         hearts: MAX_HEARTS,
-        lastAdRewardTime: 0,
-        adsUsedInCycle: 0,
-        adCycleResetAt: 0
+        heartsResetAt: 0
       };
     }
 
@@ -443,7 +447,7 @@
     window.handleLogout = async () => { if(!auth) return; await signOut(auth); await signInAnonymously(auth); showToast(t('signedOut')); render(); };
 
     window.startChapter = id => {
-      if (state.stats.hearts <= 0) { showAdModal(); return; }
+      if (state.stats.hearts <= 0) { showHeartRefillNotice(); return; }
       const pool = QUESTIONS.filter(q => q.chapter === id);
       state.quiz = { chapterId:id, questions:pool, index:0, correct:0, wrong:0, earnedPts:0, answered:false, timerEnabled:state.quiz.timerEnabled, timeLeft:15, timerId:null, used5050:false, usedSkip:false };
       state.view = 'quiz'; render(); startTimer();
@@ -472,7 +476,11 @@
         state.quiz.wrong++; state.stats.currentStreak = 0;
         playWrongSfx();
         if (state.stats.hearts > 0) { state.stats.hearts--; persistHearts(); }
-        if (state.stats.hearts <= 0) { setTimeout(() => showAdModal(), 600); }
+        if (state.stats.hearts <= 0) {
+          state.stats.heartsResetAt = Date.now() + HEART_REFILL_MS;
+          persistHearts();
+          setTimeout(showHeartRefillNotice, 600);
+        }
       }
       saveStats();
       document.querySelectorAll('.quiz-opt-btn').forEach((b,i)=>{ b.disabled=true; if(i===q.a) b.classList.add('glow-correct'); else if(i===idx && !ok) b.classList.add('glow-wrong'); else b.classList.add('opacity-45'); });
@@ -605,8 +613,9 @@
 
     
     const MAX_HEARTS = 5;
-    const MAX_ADS_PER_CYCLE = 5;
-    const AD_COOLDOWN_MS = 60 * 60 * 1000;
+    const HEART_REFILL_MS = 60 * 60 * 1000;
+    let heartRefillInterval = null;
+
     let soundEnabled = JSON.parse(localStorage.getItem('nexus_sound_enabled') ?? 'true');
     let musicEnabled = JSON.parse(localStorage.getItem('nexus_music_enabled') ?? 'true');
     let audioCtx = null;
@@ -708,8 +717,9 @@
     };
 
     function initHeartsData() {
-      // Hearts and ad limits are loaded from the signed-in Firebase UID, not shared localStorage.
+      applyHeartRefillIfDue();
       updateHeartsUI();
+      startHeartRefillWatcher();
     }
 
     function persistHearts() {
@@ -722,113 +732,38 @@
       if (el) el.textContent = state.stats.hearts;
     }
 
-    function getAdsUsedInCycle() {
-      const used = Math.min(MAX_ADS_PER_CYCLE, Math.max(0, Number(state.stats.adsUsedInCycle || 0)));
-      const resetAt = Number(state.stats.adCycleResetAt || 0);
-
-      // The one-hour cooldown starts only when the fifth rewarded ad is completed.
-      if (used >= MAX_ADS_PER_CYCLE && resetAt > 0 && Date.now() - resetAt >= AD_COOLDOWN_MS) {
-        state.stats.adsUsedInCycle = 0;
-        state.stats.adCycleResetAt = 0;
+    function applyHeartRefillIfDue() {
+      const resetAt = Number(state.stats.heartsResetAt || 0);
+      if (state.stats.hearts <= 0 && resetAt > 0 && Date.now() >= resetAt) {
+        state.stats.hearts = MAX_HEARTS;
+        state.stats.heartsResetAt = 0;
+        persistHearts();
+        if (typeof showToast === 'function') showToast('تمت استعادة القلوب الخمسة! ❤️', 'success');
+      } else if (state.stats.hearts <= 0 && !resetAt) {
+        state.stats.heartsResetAt = Date.now() + HEART_REFILL_MS;
         saveStats();
-        return 0;
       }
-      return used;
+      updateHeartsUI();
     }
 
-    function getAdCooldownRemainingMs() {
-      if (getAdsUsedInCycle() < MAX_ADS_PER_CYCLE) return 0;
-      const resetAt = Number(state.stats.adCycleResetAt || 0);
-      if (!resetAt) return 0;
-      return Math.max(0, AD_COOLDOWN_MS - (Date.now() - resetAt));
+    function startHeartRefillWatcher() {
+      if (heartRefillInterval) clearInterval(heartRefillInterval);
+      heartRefillInterval = setInterval(applyHeartRefillIfDue, 15000);
     }
 
-    function formatRemaining(ms) {
-      const totalSec = Math.ceil(ms / 1000);
-      const m = Math.floor(totalSec / 60);
-      const s = totalSec % 60;
-      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    function showHeartRefillNotice() {
+      applyHeartRefillIfDue();
+      if (state.stats.hearts > 0) return;
+      const remaining = Math.max(0, Number(state.stats.heartsResetAt || 0) - Date.now());
+      const mins = Math.ceil(remaining / 60000);
+      if (typeof showToast === 'function') {
+        showToast(`انتهت القلوب الخمسة. ستُستعاد تلقائياً بعد ${mins} دقيقة.`, 'info');
+      }
     }
 
-    let adCooldownInterval = null;
-    window.showAdModal = () => {
-      const modal = document.getElementById('ad-hearts-modal');
-      const btn = document.getElementById('watch-ad-btn');
-      const cdBox = document.getElementById('ad-cooldown-box');
-      const cdTimer = document.getElementById('ad-cooldown-timer');
-      const msgEl = document.getElementById('ad-modal-msg');
-      const titleEl = document.getElementById('ad-modal-title');
-      if (!modal) return;
-
-      const used = getAdsUsedInCycle();
-      const remAds = Math.max(0, MAX_ADS_PER_CYCLE - used);
-      if (titleEl) titleEl.textContent = t('adModalTitle');
-      if (msgEl) msgEl.innerHTML = `${t('adModalSub')} <div class="mt-2 text-cyan-300 font-extrabold">${t('adsRemaining')} ${remAds}/${MAX_ADS_PER_CYCLE}</div>`;
-
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-
-      const updateCd = () => {
-        const rem = getAdCooldownRemainingMs();
-        if (rem > 0) {
-          cdBox.classList.remove('hidden');
-          cdTimer.textContent = formatRemaining(rem);
-          btn.disabled = true;
-          btn.classList.add('opacity-50', 'cursor-not-allowed');
-        } else {
-          cdBox.classList.add('hidden');
-          btn.disabled = false;
-          btn.classList.remove('opacity-50', 'cursor-not-allowed');
-          if (adCooldownInterval) { clearInterval(adCooldownInterval); adCooldownInterval = null; }
-        }
-      };
-      updateCd();
-      if (adCooldownInterval) clearInterval(adCooldownInterval);
-      adCooldownInterval = setInterval(updateCd, 1000);
-      if (window.lucide) lucide.createIcons();
-    };
-
-    window.closeAdModal = () => {
-      const modal = document.getElementById('ad-hearts-modal');
-      if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); }
-      if (adCooldownInterval) { clearInterval(adCooldownInterval); adCooldownInterval = null; }
-    };
-
-    window.checkAndShowAdModal = () => {
-      if (state.stats.hearts < MAX_HEARTS) showAdModal();
-    };
-
-    window.requestRewardedAd = () => {
-      if (getAdsUsedInCycle() >= MAX_ADS_PER_CYCLE) {
-        if (typeof showToast === 'function') showToast(t('adLimitReached'), 'error');
-        return;
-      }
-      if (window.Android && typeof window.Android.showRewardedAd === 'function') {
-        window.Android.showRewardedAd();
-      } else {
-        if (typeof showToast === 'function') showToast('الإعلانات متاحة في تطبيق Android فقط.', 'error');
-      }
-    };
-
-    window.onAndroidAdCompleted = () => {
-      const used = getAdsUsedInCycle();
-      if (used >= MAX_ADS_PER_CYCLE) return;
-      const nextUsed = used + 1;
-      state.stats.adsUsedInCycle = nextUsed;
-      state.stats.lastAdRewardTime = Date.now();
-      if (nextUsed === MAX_ADS_PER_CYCLE) {
-        state.stats.adCycleResetAt = Date.now();
-      }
-      if (state.stats.hearts < MAX_HEARTS) {
-        state.stats.hearts = Math.min(MAX_HEARTS, state.stats.hearts + 1);
-      }
-      persistHearts();
-      playHeartSfx();
-      const remAds = Math.max(0, MAX_ADS_PER_CYCLE - nextUsed);
-      if (typeof showToast === 'function') showToast(`+1 ❤️ (${t('adsRemaining')} ${remAds}/${MAX_ADS_PER_CYCLE})`, 'success');
-      if (state.stats.hearts >= MAX_HEARTS || remAds <= 0) closeAdModal();
-      else showAdModal();
-    };
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) applyHeartRefillIfDue();
+    });
 
     window.useLifeline5050 = () => {
       if (state.quiz.answered || state.quiz.used5050) return;
@@ -876,30 +811,6 @@
     });
   </script>
 
-
-  <div id="ad-hearts-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-    <div class="glass-card w-full max-w-sm rounded-3xl p-6 border border-rose-500/40 text-center animate-in">
-      <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-rose-500/20 flex items-center justify-center">
-        <i data-lucide="heart-crack" class="w-9 h-9 text-rose-400"></i>
-      </div>
-      <h2 id="ad-modal-title" class="text-xl font-black text-white mb-2">انتهت القلوب!</h2>
-      <p id="ad-modal-msg" class="text-xs text-slate-300 mb-5">
-        شاهد إعلاناً قصيراً للحصول على <span class="text-rose-400 font-bold">+1 قلب</span> ومتابعة التحدي فوراً.
-      </p>
-      <div id="ad-cooldown-box" class="hidden mb-4 p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-bold">
-        المكافأة القادمة متاحة بعد: <span id="ad-cooldown-timer" dir="ltr">00:00</span>
-      </div>
-      <div class="space-y-2.5">
-        <button id="watch-ad-btn" onclick="requestRewardedAd()" class="w-full py-3 rounded-xl bg-gradient-to-r from-rose-500 to-amber-500 text-white font-extrabold text-sm flex items-center justify-center gap-2">
-          <i data-lucide="play-circle" class="w-4 h-4"></i>
-          <span>مشاهدة إعلان (+1 قلب)</span>
-        </button>
-        <button onclick="closeAdModal()" class="w-full py-2.5 rounded-xl bg-white/10 text-slate-200 font-bold text-xs">
-          إغلاق
-        </button>
-      </div>
-    </div>
-  </div>
 
   <script>
     // ضمان إخفاء شاشة الدخول السينمائي تلقائياً حتى في حال تأخر تحميل الوحدات أو حدوث خطأ خارجي
